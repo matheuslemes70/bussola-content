@@ -4,202 +4,231 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bússola Media</title>
-<meta name="claude:search" content="Site institucional de uma produtora de conteúdo e vídeo para redes sociais, com apresentação, serviços de produção de conteúdo, direção de captação e edição de vídeos, forma de trabalho e contato. Fundo escuro, título centralizado com palavras em amarelo e uma bússola apagada ao fundo. Parecido com um site de agência digital de uma página só.">
-<meta name="description" content="Bússola Media: produção de conteúdo, direção de captação e edição de vídeos para redes sociais.">
+<meta name="claude:search" content="Site institucional de página única de uma agência de estratégia e produção de conteúdo, com apresentação, sobre nós, frentes de atuação, portfólio de projetos, clientes e contato. Fundo escuro com tipografia fina, destaques em amarelo e azul e uma bússola animada ao fundo da abertura. Parecido com o site de uma agência criativa.">
+<meta name="description" content="Bússola Media: agência de estratégia e produção de conteúdo que constrói posicionamento digital para marcas e profissionais.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f0f0f;--card:#161616;--line:#2a2a2a;--ink:#f4f2ee;--soft:#a3a09a;--y:#F9B800;--b:#0A48C4;--paper:#F2EFE8;--dark:#121110}
+:root{color-scheme:dark;--bg:#0e0e0e;--line:#262626;--ink:#f4f2ee;--soft:#a19e98;--y:#F9B800;--b:#0A48C4;--b2:#4f86f0;--paper:#F2EFE8;--dark:#121110;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Outfit",system-ui,sans-serif;font-weight:300;overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-weight:300;line-height:1.08;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(34px,5vw,68px)}
-h2{font-size:clamp(30px,3.8vw,50px)}
-h3{font-size:clamp(26px,2.6vw,34px)}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:300;line-height:1.05;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.4vw,60px)}
 p{margin:0}
 em{font-style:normal;color:var(--y)}
-.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(80px,10vw,150px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:99px;border:1px solid #333;font-size:14px;color:#d8d5cf;margin-bottom:28px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.2}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--y);outline-offset:4px}
 
-/* botão em pílula com brilho que corre, como na referência */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:99px;border:2px solid #fff;color:#111;font-weight:400;font-size:15px;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#d6d6d6 0%,#d6d6d6 30%,#fff 50%,var(--y) 72%,#ffd24d 100%);background-size:220% 100%;background-position:0 0;animation:shine 5s ease-in-out infinite;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
+/* botão em pílula com brilho que corre */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 34px;border-radius:99px;border:2px solid #fff;color:#111;font-size:15px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#d6d6d6 0%,#d6d6d6 30%,#fff 50%,var(--y) 72%,#ffd24d 100%);background-size:220% 100%;animation:shine 5s ease-in-out infinite;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateY(3px)}
 @keyframes shine{50%{background-position:100% 0}}
-.btn:focus-visible,a:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+
+/* menu que aparece depois da abertura */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px max(5vw,16px);background:rgba(14,14,14,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1d1d1d;transform:translateY(-100%);transition:transform .5s var(--ease)}
+.top.on{transform:none}
+.top img{height:30px;width:auto}
+.top nav{display:flex;gap:30px;font-size:15px}
+.top nav a{color:var(--soft);transition:color .2s}
+.top nav a:hover,.top nav a.cur{color:var(--ink)}
+@media(max-width:760px){.top nav{gap:16px;font-size:14px}.top img{height:24px}}
+@media(max-width:520px){.top nav a:nth-child(2){display:none}}
 
 /* abertura */
-.hero{position:relative;min-height:min(100svh,980px);display:grid;grid-template-rows:1fr auto;overflow:hidden;isolation:isolate;text-align:center}
-.hero .bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 60% at 50% 42%,rgba(10,72,196,.28),transparent 70%),linear-gradient(180deg,#191919,#0f0f0f 85%)}
-/* para usar uma foto do estúdio ou da equipe: coloque hero.jpg nesta pasta e troque a linha acima por
-   background:linear-gradient(rgba(15,15,15,.78),rgba(15,15,15,.92)),url(hero.jpg) center/cover; */
-.hero .mark{position:absolute;left:50%;top:46%;width:min(1100px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;opacity:.07}
-.hero .in{align-self:center;padding:clamp(56px,8vw,110px) max(5vw,16px) 40px;max-width:1180px;margin:0 auto}
-.hero .logo{height:clamp(44px,5vw,64px);width:auto;margin:0 auto clamp(28px,3.5vw,44px)}
-.hero h1{max-width:1060px;margin:0 auto}
-.hero p{color:#d6d3cd;font-size:clamp(18px,1.7vw,23px);margin:clamp(24px,3vw,36px) auto clamp(30px,3.5vw,46px)}
-.logos{padding:30px 0 40px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.track{display:flex;gap:clamp(40px,6vw,90px);width:max-content;animation:roll 45s linear infinite}
-.track span{flex:none;font-size:clamp(20px,2vw,26px);font-weight:600;color:#7d7a75;letter-spacing:-.01em}
-.track span:nth-child(3n+2){color:#b9b6b0}
+.hero{position:relative;min-height:min(100svh,1000px);display:grid;grid-template-rows:1fr auto;overflow:hidden;isolation:isolate;text-align:center}
+.hero .bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(55% 60% at 50% 44%,rgba(10,72,196,.30),transparent 70%),linear-gradient(180deg,#191919,#0e0e0e 88%)}
+.hero .mark{position:absolute;left:50%;top:47%;width:min(1150px,160vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;opacity:.08}
+.hero .in{align-self:center;padding:clamp(56px,8vw,110px) max(5vw,16px) 30px}
+.hero .logo{height:clamp(46px,5vw,66px);width:auto;margin:0 auto clamp(30px,4vw,52px)}
+.hero h1{font-size:clamp(52px,9.5vw,138px);font-weight:200;letter-spacing:-.035em;line-height:.98}
+.hero p{max-width:640px;color:#d6d3cd;font-size:clamp(18px,1.6vw,22px);line-height:1.5;margin:clamp(24px,3vw,38px) auto clamp(32px,4vw,48px)}
+.words{padding:30px 0 42px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:clamp(44px,6vw,96px);width:max-content;animation:roll 50s linear infinite}
+.track span{flex:none;font-size:clamp(20px,2vw,26px);font-weight:500;color:#77746f}
+.track span:nth-child(odd){color:#b5b2ac}
 @keyframes roll{to{transform:translateX(-50%)}}
 
-/* serviços */
-.intro{text-align:center;max-width:860px;margin:0 auto}
-.intro hr{width:min(440px,70%);margin:40px auto;border:0;height:1px;background:linear-gradient(90deg,transparent,var(--y),transparent)}
-.intro p{color:var(--soft);font-size:clamp(17px,1.5vw,20px)}
-.cards{display:grid;gap:18px;margin-top:56px}
-.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;padding:clamp(26px,3.5vw,44px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#1a1a1a,var(--card) 55%);transition:border-color .3s}
-.card:hover{border-color:#4a4a4a}
-.card svg{width:56px;height:56px;margin-bottom:22px}
-.card small{display:block;margin-top:10px;color:var(--soft);font-size:17px}
-.card div+div{display:grid;gap:14px;align-content:center;color:#dcd9d3}
-@media(max-width:760px){.card{grid-template-columns:1fr}}
+/* sobre */
+.about{background:var(--paper);color:var(--dark);border-radius:44px 44px 0 0;margin-top:-1px}
+.about .tag{border-color:#cfc9bc;color:#4d483f}
+.about .head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,110px);align-items:end}
+.about h2{font-size:clamp(38px,5.4vw,76px)}
+.about h2 em{color:var(--b)}
+.about .head p{color:#4d483f;font-size:clamp(17px,1.4vw,19px)}
+.about .head p+p{margin-top:16px;color:var(--dark)}
+.diffs{margin-top:clamp(64px,8vw,120px);border-top:1px solid #d6d0c3}
+.diff{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,6vw,110px);align-items:center;padding:clamp(28px,3.5vw,44px) 0;border-bottom:1px solid #d6d0c3;transition:padding .5s var(--ease)}
+.diff b{font-weight:200;font-size:clamp(36px,6vw,88px);letter-spacing:-.03em;line-height:1;transition:color .5s var(--ease),transform .5s var(--ease);transform-origin:left}
+.diff p{color:#4d483f;font-size:17px}
+.diff:hover b{color:var(--b);transform:translateX(14px)}
+@media(max-width:820px){.about .head,.diff{grid-template-columns:1fr}}
 
-/* faixa clara */
-.light{background:var(--paper);color:var(--dark);border-radius:40px 40px 0 0;text-align:center}
-.light em{color:var(--b)}
-.big{font-size:clamp(40px,7vw,96px);font-weight:300;letter-spacing:-.02em;line-height:1.02}
-.tag{display:inline-flex;align-items:center;gap:10px;margin:44px 0 26px;padding:6px 18px;border-radius:99px;background:var(--dark);color:#fff;font-size:15px}
-.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y);animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.25}}
-.light .txt{max-width:760px;margin:0 auto;color:#4d483f;font-size:18px}
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:64px;text-align:left}
-.pillars div{background:#fff;border-radius:22px;padding:30px}
-.pillars b{display:block;font-size:24px;font-weight:500;margin-bottom:10px}
-.pillars p{color:#5d584f;font-size:16px}
-@media(max-width:760px){.pillars{grid-template-columns:1fr}}
+/* o que fazemos */
+.what .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.fronts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.front{position:relative;overflow:hidden;padding:clamp(28px,3vw,40px);border:1px solid var(--line);border-radius:24px;background:#141414;min-height:380px;display:flex;flex-direction:column;transition:border-color .5s,transform .6s var(--ease)}
+.front::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(249,184,0,.10),transparent 60%);opacity:0;transition:opacity .4s}
+.front:hover{border-color:#3d3d3d;transform:translateY(-6px)}
+.front:hover::before{opacity:1}
+.front .n{font-size:clamp(56px,5vw,76px);font-weight:200;line-height:1;color:transparent;-webkit-text-stroke:1px var(--y)}
+.front svg{position:absolute;top:clamp(28px,3vw,40px);right:clamp(28px,3vw,40px);width:40px;height:40px;transition:transform .8s var(--ease)}
+.front:hover svg{transform:rotate(45deg)}
+.front h3{font-size:clamp(26px,2.3vw,32px);margin:auto 0 16px;padding-top:56px}
+.front p{color:var(--soft);font-size:16.5px}
+@media(max-width:960px){.fronts{grid-template-columns:1fr}.front{min-height:0}.what .head{grid-template-columns:1fr}}
 
-/* processo */
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:64px;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--y),var(--b))}
-.steps div{position:relative;padding:40px 18px 0 0}
-.steps div::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--y)}
-.steps div:nth-child(n+4)::before{border-color:#4f86f0}
-.steps b{display:block;font-size:20px;font-weight:500;margin-bottom:8px}
-.steps p{color:var(--soft);font-size:15.5px}
-@media(max-width:960px){.steps{grid-template-columns:1fr;gap:28px}.steps::before{left:8px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(var(--y),var(--b))}.steps div{padding:0 0 0 44px}}
+/* projetos */
+.work{background:var(--dark)}
+.work .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(48px,6vw,80px)}
+.work h2{font-size:clamp(44px,7vw,104px);font-weight:200;letter-spacing:-.03em}
+.work .head p{color:var(--soft);max-width:26em}
+.projs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.proj{grid-column:span 6;position:relative;display:block;cursor:pointer}
+.proj:nth-child(4n+1){grid-column:span 7}.proj:nth-child(4n+2){grid-column:span 5}
+.proj:nth-child(4n+3){grid-column:span 5}.proj:nth-child(4n){grid-column:span 7}
+.media{position:relative;height:clamp(340px,40vw,600px);border-radius:24px;overflow:hidden;background:#181818;isolation:isolate}
+.media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.proj:hover .media>*{transform:scale(1.06)}
+.media::after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 60%),linear-gradient(transparent 55%,rgba(0,0,0,.55));opacity:.7;transition:opacity .5s;pointer-events:none}
+.proj:hover .media::after{opacity:1}
+.ph{display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 90% at var(--px,30%) var(--py,20%),var(--t1),transparent 70%),#151515}
+.ph svg{position:absolute;width:150%;height:150%;left:var(--rx,-10%);top:var(--ry,10%);opacity:.18}
+.ph strong{position:relative;font-weight:200;font-size:clamp(44px,6vw,96px);letter-spacing:-.04em;line-height:.95;color:rgba(255,255,255,.14);padding:0 6%;text-align:center}
+.cap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 4px 0}
+.cap b{display:block;font-weight:400;font-size:clamp(20px,1.8vw,24px);position:relative;width:fit-content}
+.cap b::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.proj:hover .cap b::after{transform:scaleX(1)}
+.cap span{display:block;color:var(--soft);font-size:16px;margin-top:4px}
+.go{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #3a3a3a;display:grid;place-items:center;transition:background .4s,border-color .4s,transform .6s var(--ease)}
+.go svg{width:16px;height:16px;transform:rotate(-45deg);transition:transform .6s var(--ease)}
+.proj:hover .go{background:var(--y);border-color:var(--y);color:#111}
+.proj:hover .go svg{transform:rotate(0)}
+.note{margin-top:28px;color:#6f6b64;font-size:14px}
+@media(max-width:760px){.proj,.proj:nth-child(n){grid-column:1/-1}.media{height:auto;aspect-ratio:4/5}}
 
-/* trabalhos e depoimentos */
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
-.vid{aspect-ratio:9/16;border-radius:20px;border:1px dashed #3d3d3d;background:linear-gradient(160deg,#1d1d1d,#121212);display:grid;place-items:center;position:relative;overflow:hidden}
-.vid:nth-child(2n){background:linear-gradient(160deg,rgba(10,72,196,.35),#121212 70%)}
-.vid:nth-child(3){background:linear-gradient(160deg,rgba(249,184,0,.22),#121212 70%)}
-.vid svg{width:58px;height:58px}
-.vid span{position:absolute;left:14px;right:14px;bottom:14px;text-align:left;font-size:14px;color:#cfccc6}
-.note{margin-top:22px;color:#77736c;font-size:14px;text-align:center}
-.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:48px}
-.quote{border:1px dashed #3d3d3d;border-radius:20px;padding:30px;color:#8e8a83;min-height:170px;display:grid;align-content:space-between;gap:24px}
-.quote span{font-size:15px;color:#c9c5be}
-@media(max-width:860px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.quotes{grid-template-columns:1fr}}
+/* clientes */
+.clients h2{text-align:center;margin-bottom:clamp(44px,5vw,72px)}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.logos div{display:grid;place-items:center;min-height:clamp(120px,13vw,170px);padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .5s}
+.logos div:hover{background:#151515}
+.logos span{font-size:clamp(19px,2vw,26px);font-weight:500;color:#6f6c67;letter-spacing:-.01em;text-align:center;transition:color .5s}
+.logos img{max-height:56px;width:auto;opacity:.55;filter:grayscale(1);transition:opacity .5s,filter .5s}
+.logos div:hover span{color:var(--ink)}
+.logos div:hover img{opacity:1;filter:none}
+@media(max-width:600px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* contato */
-.cta{background:radial-gradient(70% 90% at 80% 100%,rgba(10,72,196,.35),transparent 70%),var(--dark)}
-.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
-.cta h2{font-size:clamp(36px,5vw,64px)}
-.cta .lead{color:var(--soft);font-size:clamp(17px,1.5vw,20px);margin:24px 0 34px;max-width:30em}
-.contacts{display:grid;gap:14px}
-.contacts a,.contacts div{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 24px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:#151515;transition:border-color .2s}
-.contacts a:hover{border-color:var(--y)}
-.contacts span{color:var(--soft);font-size:15px}
-.contacts b{font-weight:500}
-@media(max-width:860px){.cta .wrap{grid-template-columns:1fr}}
+.cta{position:relative;overflow:hidden;text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(10,72,196,.38),transparent 70%),var(--dark)}
+.cta h2{font-size:clamp(40px,6.4vw,92px);font-weight:200;letter-spacing:-.03em;max-width:1000px;margin:0 auto}
+.cta p{color:#d6d3cd;font-size:clamp(18px,1.6vw,22px);margin:28px 0 44px}
+.chan{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;margin-top:48px;color:var(--soft);font-size:16px}
+.chan a,.chan span{display:inline-flex;gap:10px}
+.chan b{font-weight:400;color:var(--ink)}
+.chan a:hover b{color:var(--y)}
 
-footer{border-top:1px solid #1f1f1f;padding:48px max(5vw,16px) 32px;background:var(--dark)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:center}
-footer img{height:30px;width:auto}
-footer nav{display:flex;flex-wrap:wrap;gap:20px}
-footer nav a{text-decoration:none;color:var(--soft)}
-footer nav a:hover{color:var(--ink)}
-footer small{display:block;max-width:1180px;margin:36px auto 0;padding-top:24px;border-top:1px solid #1f1f1f;color:#6f6b64;font-size:13px;text-align:center}
+footer{border-top:1px solid #1d1d1d;padding:56px max(5vw,16px) 32px;background:var(--dark)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:32px 64px;align-items:start}
+footer img{height:32px;width:auto}
+footer nav,footer .ct{display:grid;gap:10px;font-size:15px;color:var(--soft)}
+footer .ct a,footer .ct span{display:flex;gap:10px}footer .ct b{font-weight:400;color:var(--ink)}
+footer nav a:hover,footer .ct a:hover{color:var(--ink)}
+footer small{display:block;max-width:1240px;margin:44px auto 0;padding-top:24px;border-top:1px solid #1d1d1d;color:#6f6b64;font-size:13px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>a{grid-column:1/-1}}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.track{flex-wrap:wrap;width:auto;justify-content:center;row-gap:16px}}
+/* entradas suaves ao rolar, só onde o navegador acompanha a rolagem */
+@supports (animation-timeline:view()){
+  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes rv{from{opacity:0;transform:translateY(48px)}}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.track{flex-wrap:wrap;width:auto;justify-content:center;row-gap:16px}.track .dup{display:none!important}}
 </style>
 </head>
 <body>
+
+<header class="top" id="top">
+  <a href="#topo" aria-label="Voltar ao início"><img src="logo.png" alt="Bússola Media" width="640" height="161"></a>
+  <nav aria-label="Seções">
+    <a href="#sobre">Sobre</a><a href="#atuacao">Nossa atuação</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a>
+  </nav>
+</header>
 
 <main>
 
 <section class="hero" id="topo">
   <div class="bg"></div>
   <svg class="mark" viewBox="0 0 400 400" aria-hidden="true">
-    <circle cx="200" cy="200" r="190" fill="none" stroke="#F9B800" stroke-width="18"/>
-    <g id="ticks" stroke="#fff"></g>
-    <path d="M200 40 L232 200 L200 360 L168 200 Z" fill="#fff"/>
-    <circle cx="200" cy="200" r="22" fill="#0f0f0f"/>
+    <g id="dial"><circle cx="200" cy="200" r="190" fill="none" stroke="#F9B800" stroke-width="16"/><g id="ticks" stroke="#fff"></g></g>
+    <g id="needle"><path d="M200 38 L233 200 L200 362 L167 200 Z" fill="#fff"/><path d="M200 38 L233 200 L200 200 Z" fill="#F9B800"/></g>
+    <circle cx="200" cy="200" r="20" fill="#0e0e0e"/>
   </svg>
   <div class="in">
     <img class="logo" src="logo.png" alt="Bússola Media" width="640" height="161">
-    <h1>Planejamos, gravamos e editamos o conteúdo que <em>leva a sua marca para onde ela precisa chegar.</em></h1>
-    <p>Da pauta ao vídeo publicado, com o mesmo time do começo ao fim.</p>
-    <a class="btn" href="#contato">Fale com a gente</a>
+    <h1>Conteúdo<br><em>com direção.</em></h1>
+    <p>Somos uma agência de estratégia e produção de conteúdo que constrói posicionamento digital para marcas e profissionais.</p>
+    <a class="btn" href="#sobre">Conheça a Bússola <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
   </div>
-  <div class="logos" aria-label="Frentes de trabalho"><div class="track" id="track"></div></div>
+  <div class="words" aria-hidden="true"><div class="track" id="track"></div></div>
 </section>
 
-<section class="band" id="servicos">
+<section class="band about" id="sobre">
   <div class="wrap">
-    <div class="intro">
-      <h2>Do roteiro ao vídeo pronto, <em>tudo passa pelas nossas mãos.</em></h2>
-      <hr>
-      <p>Três frentes que andam juntas para o seu perfil nunca ficar sem material bom para publicar.</p>
+    <div class="head rv">
+      <div>
+        <span class="tag">Sobre nós</span>
+        <h2>Antes de criar conteúdo, <em>entendemos o negócio.</em></h2>
+      </div>
+      <div>
+        <p>Acreditamos que uma comunicação relevante começa pela compreensão de quem está comunicando, com quem está falando e onde deseja chegar.</p>
+        <p>É dessa visão que nasce a estratégia de cada projeto que desenvolvemos.</p>
+      </div>
     </div>
-    <div class="cards" id="cards"></div>
+    <div class="diffs" id="diffs"></div>
   </div>
 </section>
 
-<section class="band light" id="sobre">
+<section class="band what" id="atuacao">
   <div class="wrap">
-    <p class="big">Primeiro o rumo, <em>depois a câmera.</em></p>
-    <span class="tag">Por que Bússola</span>
-    <p class="txt">O nome não é por acaso. Antes de gravar qualquer coisa, a gente entende para onde a sua marca quer ir. Daí em diante, cada roteiro, cada gravação e cada corte trabalha para chegar lá.</p>
-    <div class="pillars">
-      <div><b>Sem improviso</b><p>A pauta do mês e os roteiros chegam antes da gravação. No dia, todo mundo sabe o que vai gravar.</p></div>
-      <div><b>Ritmo</b><p>Uma rotina de produção que mantém o perfil ativo, semana após semana, sem buracos no calendário.</p></div>
-      <div><b>Perto de você</b><p>Você fala com quem roteiriza, dirige e edita. Ajuste pedido é ajuste entendido.</p></div>
+    <div class="head rv">
+      <div><span class="tag">O que fazemos</span><h2>Estratégia, criatividade e produção <em>na mesma direção.</em></h2></div>
     </div>
+    <div class="fronts" id="fronts"></div>
   </div>
 </section>
 
-<section class="band" id="como">
+<section class="band work" id="projetos">
   <div class="wrap">
-    <h2>Como um mês com a Bússola <em>funciona.</em></h2>
-    <div class="steps" id="steps"></div>
-  </div>
-</section>
-
-<section class="band" id="trabalhos" style="padding-top:0">
-  <div class="wrap">
-    <h2>Feito pela <em>Bússola</em></h2>
-    <div class="grid4" id="works"></div>
-    <p class="note">Espaços reservados: aqui entram vídeos e capas de trabalhos reais.</p>
-
-    <h2 style="margin-top:110px">Quem trabalha <em>com a gente</em></h2>
-    <div class="quotes">
-      <div class="quote">Espaço para o depoimento de um cliente, com as palavras dele.<span>Nome do cliente · Empresa</span></div>
-      <div class="quote">Espaço para o depoimento de um cliente, com as palavras dele.<span>Nome do cliente · Empresa</span></div>
+    <div class="head rv">
+      <h2>Feito pela <em>Bússola.</em></h2>
     </div>
+    <div class="projs" id="projs"></div>
+    <p class="note">Espaços preparados para os vídeos e as capas dos projetos.</p>
+  </div>
+</section>
+
+<section class="band clients">
+  <div class="wrap">
+    <h2 class="rv">Quem confia na <em>Bússola.</em></h2>
+    <div class="logos rv" id="logos"></div>
   </div>
 </section>
 
 <section class="band cta" id="contato">
-  <div class="wrap">
-    <div>
-      <h2>Vamos traçar o <em>rumo da sua marca?</em></h2>
-      <p class="lead">Conta pra gente o que você tem em mente. A primeira conversa é para entender o seu momento, sem compromisso.</p>
-      <a class="btn" href="#contato">Chamar no WhatsApp</a>
-    </div>
-    <div class="contacts">
-      <a href="#contato"><b>WhatsApp</b><span>número a definir</span></a>
-      <a href="#contato"><b>Instagram</b><span>@ a definir</span></a>
-      <a href="#contato"><b>E-mail</b><span>a definir</span></a>
-      <div><b>Endereço</b><span>cidade a definir</span></div>
-    </div>
+  <div class="wrap rv">
+    <h2>Vamos construir algo <em>relevante?</em></h2>
+    <p>Queremos conhecer a sua marca.</p>
+    <a class="btn" id="wa" href="#contato" target="_blank" rel="noopener">Vamos conversar</a>
+    <div class="chan" id="chan"></div>
   </div>
 </section>
 
@@ -207,56 +236,137 @@ footer small{display:block;max-width:1180px;margin:36px auto 0;padding-top:24px;
 
 <footer>
   <div class="wrap">
-    <img src="logo.png" alt="Bússola Media" width="640" height="161">
-    <nav aria-label="Rodapé">
-      <a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#como">Como funciona</a><a href="#contato">Contato</a>
-    </nav>
+    <a href="#topo" aria-label="Voltar ao início"><img src="logo.png" alt="Bússola Media" width="640" height="161"></a>
+    <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#atuacao">Nossa atuação</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
+    <div class="ct" id="fct"></div>
   </div>
   <small>© <span id="yr">2026</span> Bússola Media. Todos os direitos reservados.</small>
 </footer>
 
 <script>
 {
-  const icons = {
-    roteiro: '<rect x="8" y="4" width="36" height="46" rx="8" fill="#0A48C4"/><rect x="15" y="13" width="22" height="3.5" rx="1.75" fill="#f4f2ee"/><rect x="15" y="21" width="22" height="3.5" rx="1.75" fill="#f4f2ee" opacity=".6"/><rect x="15" y="29" width="14" height="3.5" rx="1.75" fill="#f4f2ee" opacity=".6"/><path d="M33 47 L50 30 L55 35 L38 52 L32 53 Z" fill="#F9B800"/>',
-    camera: '<rect x="3" y="15" width="36" height="28" rx="8" fill="#0A48C4"/><path d="M41 25 L54 17 L54 41 L41 33 Z" fill="#F9B800"/><circle cx="21" cy="29" r="7" fill="none" stroke="#f4f2ee" stroke-width="3"/><circle cx="12" cy="10" r="5" fill="#F9B800"/><circle cx="26" cy="10" r="5" fill="#F9B800" opacity=".6"/>',
-    edicao: '<rect x="3" y="8" width="50" height="30" rx="7" fill="#0A48C4"/><path d="M23 16 L35 23 L23 30 Z" fill="#f4f2ee"/><rect x="3" y="43" width="22" height="7" rx="3.5" fill="#F9B800"/><rect x="28" y="43" width="12" height="7" rx="3.5" fill="#F9B800" opacity=".6"/><rect x="43" y="43" width="10" height="7" rx="3.5" fill="#f4f2ee" opacity=".4"/>'
+  /* ===== Preencha aqui ===== */
+  const CONTATO = {
+    whatsapp: '',   // só números, com DDI e DDD. Ex.: 5511999999999
+    instagram: '',  // sem @. Ex.: bussolamedia
+    email: ''       // ex.: contato@dominio.com.br
   };
-  const services = [
-    ['roteiro','Produção de conteúdo','Pauta, roteiro e legenda',['Todo mês sentamos com você para definir os temas e transformamos cada ideia em roteiro e legenda prontos para gravar e publicar.','Nada é produzido sem a sua aprovação.']],
-    ['camera','Direção de captação','Gravação conduzida do começo ao fim',['Acompanhamos a gravação e cuidamos do enquadramento, da luz, do texto e do jeito de falar para a câmera.','Quem nunca gravou sai mais à vontade. Quem já grava sai com material melhor.']],
-    ['edicao','Edição de vídeos','Reels, cortes e vídeos para as redes',['Cortes no ritmo certo, legendas na tela, trilha e acabamento pensados para prender a atenção já nos primeiros segundos.','Cada vídeo sai no formato de cada rede.']]
+  /* Projetos: coloque os arquivos na pasta projetos/ e preencha video (mp4) e/ou capa (jpg ou webp). */
+  const PROJETOS = [
+    { cliente: 'Daniel Carraretto', frente: 'Posicionamento no mercado financeiro', video: '', capa: '' },
+    { cliente: 'S27', frente: 'Comunicação imobiliária', video: '', capa: '' },
+    { cliente: 'Impertec', frente: 'Conteúdo e estratégia comercial', video: '', capa: '' },
+    { cliente: 'Odontoriso', frente: 'Posicionamento e comunicação na saúde', video: '', capa: '' },
+    { cliente: 'Dr. Gustavo de Sá', frente: 'Autoridade médica e conteúdo educativo', video: '', capa: '' },
+    { cliente: 'Lifter', frente: 'Comunicação institucional', video: '', capa: '' }
   ];
-  document.getElementById('cards').innerHTML = services.map(([ic,t,s,ps]) =>
-    `<article class="card"><div><svg viewBox="0 0 56 56" aria-hidden="true">${icons[ic]}</svg><h3>${t}</h3><small>${s}</small></div><div>${ps.map(p=>`<p>${p}</p>`).join('')}</div></article>`).join('');
-
-  const steps = [
-    ['Conversa inicial','Entendemos o seu negócio, o seu público e o que você quer alcançar.'],
-    ['Pauta do mês','Definimos os temas e os formatos, e você aprova antes de seguirmos.'],
-    ['Roteiro','Cada vídeo ganha um roteiro claro, pensado para a sua forma de falar.'],
-    ['Captação','Dia de gravação com direção, para render o máximo de material.'],
-    ['Edição','Montagem, legendas e acabamento, com revisão antes de chegar até você.'],
-    ['Publicação','Com tudo aprovado, o conteúdo vai ao ar nos dias combinados.']
+  /* Clientes: coloque as logos na pasta clientes/ (png ou svg com fundo transparente) e preencha logo. */
+  const CLIENTES = [
+    { nome: 'Daniel Carraretto', logo: '' },
+    { nome: 'S27', logo: '' },
+    { nome: 'Impertec', logo: '' },
+    { nome: 'Odontoriso', logo: '' },
+    { nome: 'Dr. Gustavo de Sá', logo: '' },
+    { nome: 'Lifter', logo: '' }
   ];
-  document.getElementById('steps').innerHTML = steps.map(([t,d]) => `<div><b>${t}</b><p>${d}</p></div>`).join('');
+  /* ========================= */
 
-  const tags = ['Pauta','Roteiro','Captação','Direção','Edição','Reels','Cortes','Legendas','Publicação'];
-  const once = tags.map(t => `<span>${t}</span>`).join('');
-  document.getElementById('track').innerHTML = once + `<span aria-hidden="true" style="display:contents">${once}</span>`;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const play = '<svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="28" fill="rgba(255,255,255,.12)"/><path d="M23 18 L41 29 L23 40 Z" fill="#f4f2ee"/></svg>';
-  document.getElementById('works').innerHTML = ['Cliente A · Reels','Cliente B · Captação','Cliente C · Edição','Cliente D · Roteiro'].map(n =>
-    `<div class="vid">${play}<span>${n}</span></div>`).join('');
+  const palavras = ['Estratégia','Posicionamento','Criatividade','Narrativa','Comunicação','Planejamento','Audiência','Conteúdo'];
+  const linha = palavras.map(p => `<span>${p}</span>`).join('');
+  $('track').innerHTML = linha + `<span class="dup" style="display:contents">${linha}</span>`;
 
+  const difs = [
+    ['Intencionalidade','Cada conteúdo nasce de um objetivo. Nossas decisões criativas partem da estratégia de comunicação da marca.'],
+    ['Identidade','Diferentes marcas exigem diferentes estratégias. Respeitamos a essência, a linguagem e as particularidades de cada negócio.'],
+    ['Evolução','Analisamos comportamentos, acompanhamos o desempenho dos conteúdos e exploramos novos formatos para aprimorar continuamente a comunicação.']
+  ];
+  $('diffs').innerHTML = difs.map(([t, d]) => `<div class="diff rv"><b>${t}</b><p>${d}</p></div>`).join('');
+
+  const seta = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#333"/><path d="M20 6 L24 20 L20 34 L16 20 Z" fill="#F9B800"/><path d="M20 20 L24 20 L20 34 Z" fill="#0A48C4"/></svg>';
+  const frentes = [
+    ['01','Estratégia de conteúdo','Entendemos o negócio, o público e os objetivos de cada marca para construir uma comunicação relevante, consistente e alinhada ao seu posicionamento.'],
+    ['02','Criação e direção criativa','Desenvolvemos conceitos, narrativas, roteiros e formatos que traduzem a identidade de cada marca em conteúdo.'],
+    ['03','Produção de conteúdo','Transformamos estratégia em conteúdo através da direção audiovisual, captação, edição e desenvolvimento de peças para o ambiente digital.']
+  ];
+  $('fronts').innerHTML = frentes.map(([n, t, d]) => `<article class="front rv"><span class="n">${n}</span>${seta}<h3>${t}</h3><p>${d}</p></article>`).join('');
+
+  const tons = ['rgba(10,72,196,.55)','rgba(249,184,0,.30)','rgba(120,120,120,.35)','rgba(10,72,196,.45)','rgba(249,184,0,.24)','rgba(10,72,196,.35)'];
+  const anel = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="180" fill="none" stroke="#fff" stroke-width="2"/><circle cx="200" cy="200" r="120" fill="none" stroke="#fff" stroke-width="1"/><path d="M200 20 L222 200 L200 380 L178 200 Z" fill="#fff"/></svg>';
+  $('projs').innerHTML = PROJETOS.map((p, i) => {
+    let m;
+    if (p.video) m = `<video src="${esc(p.video)}" ${p.capa ? `poster="${esc(p.capa)}"` : ''} muted loop playsinline preload="metadata"></video>`;
+    else if (p.capa) m = `<img src="${esc(p.capa)}" alt="${esc(p.cliente)}" loading="lazy">`;
+    else m = `<div class="ph" style="--t1:${tons[i % tons.length]};--px:${20 + (i * 37) % 60}%;--py:${15 + (i * 23) % 50}%;--rx:${-40 + (i * 29) % 50}%;--ry:${-30 + (i * 41) % 60}%">${anel}<strong>${esc(p.cliente)}</strong></div>`;
+    return `<article class="proj rv" tabindex="0"><div class="media">${m}</div><div class="cap"><div><b>${esc(p.cliente)}</b><span>${esc(p.frente)}</span></div><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></div></article>`;
+  }).join('');
+
+  $('logos').innerHTML = CLIENTES.map(c => `<div>${c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.nome)}" loading="lazy">` : `<span>${esc(c.nome)}</span>`}</div>`).join('');
+
+  const wa = CONTATO.whatsapp ? `https://wa.me/${CONTATO.whatsapp.replace(/\D/g, '')}` : '';
+  if (wa) $('wa').href = wa; else $('wa').removeAttribute('target');
+  const canais = [
+    ['WhatsApp', wa, CONTATO.whatsapp || 'a definir'],
+    ['Instagram', CONTATO.instagram ? `https://instagram.com/${CONTATO.instagram}` : '', CONTATO.instagram ? '@' + CONTATO.instagram : 'a definir'],
+    ['E-mail', CONTATO.email ? `mailto:${CONTATO.email}` : '', CONTATO.email || 'a definir']
+  ];
+  const item = ([n, h, t]) => h ? `<a href="${esc(h)}" target="_blank" rel="noopener"><b>${n}</b>${esc(t)}</a>` : `<span><b>${n}</b>${esc(t)}</span>`;
+  $('chan').innerHTML = canais.map(item).join('');
+  $('fct').innerHTML = canais.map(item).join('');
+  $('yr').textContent = new Date().getFullYear();
+
+  /* bússola da abertura */
   let tk = '';
   for (let i = 0; i < 72; i++) {
-    const a = i * 5 * Math.PI / 180, long = i % 18 === 0, mid = i % 6 === 0;
-    const r1 = 172, r2 = long ? 146 : mid ? 156 : 164;
-    tk += `<line x1="${(200 + r1 * Math.sin(a)).toFixed(1)}" y1="${(200 - r1 * Math.cos(a)).toFixed(1)}" x2="${(200 + r2 * Math.sin(a)).toFixed(1)}" y2="${(200 - r2 * Math.cos(a)).toFixed(1)}" stroke-width="${long ? 3 : 1.2}"/>`;
+    const a = i * 5 * Math.PI / 180, l = i % 18 === 0, m = i % 6 === 0, r1 = 172, r2 = l ? 144 : m ? 156 : 164;
+    tk += `<line x1="${(200 + r1 * Math.sin(a)).toFixed(1)}" y1="${(200 - r1 * Math.cos(a)).toFixed(1)}" x2="${(200 + r2 * Math.sin(a)).toFixed(1)}" y2="${(200 - r2 * Math.cos(a)).toFixed(1)}" stroke-width="${l ? 3 : 1.2}"/>`;
   }
-  document.getElementById('ticks').innerHTML = tk;
+  $('ticks').innerHTML = tk;
 
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  const needle = $('needle'), dial = $('dial'), hero = $('topo');
+  let alvo = 0, atual = 0, mouse = false;
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height * .47;
+    alvo = Math.atan2(x, -y) * 180 / Math.PI; mouse = true;
+  });
+  hero.addEventListener('pointerleave', () => { mouse = false; });
+  const gira = t => {
+    if (!mouse) alvo = Math.sin(t / 2400) * 14 + Math.sin(t / 900) * 3;
+    let d = ((alvo - atual + 540) % 360) - 180;
+    atual += d * .05;
+    needle.setAttribute('transform', `rotate(${atual.toFixed(2)} 200 200)`);
+    dial.setAttribute('transform', `rotate(${(-scrollY * .04).toFixed(2)} 200 200)`);
+    requestAnimationFrame(gira);
+  };
+  if (!still) requestAnimationFrame(gira);
+
+  /* menu fixo depois da abertura e seção atual destacada */
+  const top = $('top');
+  const io = new IntersectionObserver(([e]) => top.classList.toggle('on', !e.isIntersecting), { threshold: .15 });
+  io.observe(hero);
+  const links = [...top.querySelectorAll('nav a')];
+  const secIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['sobre','atuacao','projetos','contato'].forEach(id => secIO.observe($(id)));
+
+  /* luz que acompanha o cursor nos cartões e vídeos que tocam ao passar o mouse */
+  document.querySelectorAll('.front,.proj').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    const v = el.querySelector('video');
+    if (v) {
+      el.addEventListener('pointerenter', () => v.play().catch(() => {}));
+      el.addEventListener('pointerleave', () => v.pause());
+    }
+  });
 }
 </script>
 </body>
