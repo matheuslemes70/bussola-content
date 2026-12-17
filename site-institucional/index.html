@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bússola Media</title>
-<meta name="claude:search" content="Site institucional de página única de uma agência de estratégia e produção de conteúdo, com apresentação, sobre nós, frentes de atuação, portfólio de projetos, clientes e contato. Fundo escuro com tipografia fina, destaques em amarelo e azul e uma bússola animada ao fundo da abertura. Parecido com o site de uma agência criativa.">
+<meta name="claude:search" content="Site institucional de página única de uma agência de estratégia e produção de conteúdo, com apresentação, sobre nós, frentes de atuação, esteira de reels dos projetos, clientes com foto ou logo e contato. Fundo escuro com tipografia fina, destaques em amarelo e azul e uma bússola animada ao fundo da abertura. Parecido com o site de uma agência criativa.">
 <meta name="description" content="Bússola Media: agência de estratégia e produção de conteúdo que constrói posicionamento digital para marcas e profissionais.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,45 +88,48 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--y);outline-offset:4
 .front p{color:var(--soft);font-size:16.5px}
 @media(max-width:960px){.fronts{grid-template-columns:1fr}.front{min-height:0}.what .head{grid-template-columns:1fr}}
 
-/* projetos */
-.work{background:var(--dark)}
-.work .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(48px,6vw,80px)}
+/* projetos: esteira de reels */
+.work{background:var(--dark);padding-inline:0}
+.work .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin:0 auto clamp(44px,5vw,72px);padding:0 max(5vw,16px);max-width:calc(1240px + 10vw)}
 .work h2{font-size:clamp(44px,7vw,104px);font-weight:200;letter-spacing:-.03em}
-.work .head p{color:var(--soft);max-width:26em}
-.projs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
-.proj{grid-column:span 6;position:relative;display:block;cursor:pointer}
-.proj:nth-child(4n+1){grid-column:span 7}.proj:nth-child(4n+2){grid-column:span 5}
-.proj:nth-child(4n+3){grid-column:span 5}.proj:nth-child(4n){grid-column:span 7}
-.media{position:relative;height:clamp(340px,40vw,600px);border-radius:24px;overflow:hidden;background:#181818;isolation:isolate}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid #3a3a3a;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s}
+.arrows button:hover{background:var(--y);border-color:var(--y);color:#111}
+.arrows svg{width:18px;height:18px}
+.reels{display:flex;gap:clamp(14px,1.6vw,22px);overflow-x:auto;scrollbar-width:none;padding:10px max(5vw,16px) 6px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);cursor:grab}
+.reels::-webkit-scrollbar{display:none}
+.reels.drag{cursor:grabbing}
+.reel{flex:none;width:clamp(210px,min(18vw,31svh),290px);transition:transform .7s var(--ease)}
+.reel:hover{transform:translateY(-10px)}
+.media{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#181818;isolation:isolate}
 .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.proj:hover .media>*{transform:scale(1.06)}
-.media::after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 60%),linear-gradient(transparent 55%,rgba(0,0,0,.55));opacity:.7;transition:opacity .5s;pointer-events:none}
-.proj:hover .media::after{opacity:1}
-.ph{display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 90% at var(--px,30%) var(--py,20%),var(--t1),transparent 70%),#151515}
-.ph svg{position:absolute;width:150%;height:150%;left:var(--rx,-10%);top:var(--ry,10%);opacity:.18}
-.ph strong{position:relative;font-weight:200;font-size:clamp(44px,6vw,96px);letter-spacing:-.04em;line-height:.95;color:rgba(255,255,255,.14);padding:0 6%;text-align:center}
-.cap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 4px 0}
-.cap b{display:block;font-weight:400;font-size:clamp(20px,1.8vw,24px);position:relative;width:fit-content}
+.reel:hover .media>*{transform:scale(1.06)}
+.media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(transparent 55%,rgba(0,0,0,.6));pointer-events:none}
+.ph{display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 70% at var(--px,30%) var(--py,20%),var(--t1),transparent 70%),#151515}
+.ph svg{position:absolute;width:190%;height:auto;left:var(--rx,-45%);top:var(--ry,10%);opacity:.16}
+.ph strong{position:relative;font-weight:200;font-size:clamp(30px,2.6vw,40px);letter-spacing:-.03em;line-height:1;color:rgba(255,255,255,.18);padding:0 10%;text-align:center}
+.play{position:absolute;z-index:3;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);display:grid;place-items:center;transition:background .4s}
+.play svg{width:14px;height:14px}
+.reel:hover .play{background:var(--y);color:#111}
+.cap{padding:18px 4px 0}
+.cap b{display:block;font-weight:400;font-size:20px;position:relative;width:fit-content}
 .cap b::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-.proj:hover .cap b::after{transform:scaleX(1)}
-.cap span{display:block;color:var(--soft);font-size:16px;margin-top:4px}
-.go{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #3a3a3a;display:grid;place-items:center;transition:background .4s,border-color .4s,transform .6s var(--ease)}
-.go svg{width:16px;height:16px;transform:rotate(-45deg);transition:transform .6s var(--ease)}
-.proj:hover .go{background:var(--y);border-color:var(--y);color:#111}
-.proj:hover .go svg{transform:rotate(0)}
-.note{margin-top:28px;color:#6f6b64;font-size:14px}
-@media(max-width:760px){.proj,.proj:nth-child(n){grid-column:1/-1}.media{height:auto;aspect-ratio:4/5}}
+.reel:hover .cap b::after{transform:scaleX(1)}
+.cap span{display:block;color:var(--soft);font-size:15.5px;margin-top:4px}
+.note{margin:28px auto 0;padding:0 max(5vw,16px);max-width:calc(1240px + 10vw);color:#6f6b64;font-size:14px}
 
-/* clientes */
+/* clientes: foto ou logo com o nome embaixo */
 .clients h2{text-align:center;margin-bottom:clamp(44px,5vw,72px)}
-.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.logos div{display:grid;place-items:center;min-height:clamp(120px,13vw,170px);padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .5s}
-.logos div:hover{background:#151515}
-.logos span{font-size:clamp(19px,2vw,26px);font-weight:500;color:#6f6c67;letter-spacing:-.01em;text-align:center;transition:color .5s}
-.logos img{max-height:56px;width:auto;opacity:.55;filter:grayscale(1);transition:opacity .5s,filter .5s}
-.logos div:hover span{color:var(--ink)}
-.logos div:hover img{opacity:1;filter:none}
-@media(max-width:600px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.people{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(28px,4vw,56px) clamp(20px,3vw,44px)}
+.person{width:clamp(130px,13vw,170px);text-align:center}
+.face{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:#171717;display:grid;place-items:center;transition:border-color .5s,transform .6s var(--ease)}
+.face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.8;transition:filter .5s,opacity .5s}
+.face img.logo{object-fit:contain;padding:22%}
+.face i{font-style:normal;font-size:34px;font-weight:200;color:#6f6c67}
+.person b{display:block;margin-top:16px;font-weight:400;font-size:16px;color:#bdbab4;transition:color .5s}
+.person:hover .face{border-color:var(--y);transform:translateY(-6px)}
+.person:hover img{filter:none;opacity:1}
+.person:hover b{color:var(--ink)}
 
 /* contato */
 .cta{position:relative;overflow:hidden;text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(10,72,196,.38),transparent 70%),var(--dark)}
@@ -207,19 +210,21 @@ footer small{display:block;max-width:1240px;margin:44px auto 0;padding-top:24px;
 </section>
 
 <section class="band work" id="projetos">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Feito pela <em>Bússola.</em></h2>
+  <div class="head rv">
+    <h2>Feito pela <em>Bússola.</em></h2>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="Projetos anteriores"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8H2M7 3 2 8l5 5"/></svg></button>
+      <button type="button" id="next" aria-label="Próximos projetos"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
     </div>
-    <div class="projs" id="projs"></div>
-    <p class="note">Espaços preparados para os vídeos e as capas dos projetos.</p>
   </div>
+  <div class="reels" id="reels" tabindex="0" aria-label="Projetos"></div>
+  <p class="note">Espaços preparados para os reels dos projetos.</p>
 </section>
 
 <section class="band clients">
   <div class="wrap">
     <h2 class="rv">Quem confia na <em>Bússola.</em></h2>
-    <div class="logos rv" id="logos"></div>
+    <div class="people rv" id="people"></div>
   </div>
 </section>
 
@@ -251,7 +256,7 @@ footer small{display:block;max-width:1240px;margin:44px auto 0;padding-top:24px;
     instagram: '',  // sem @. Ex.: bussolamedia
     email: ''       // ex.: contato@dominio.com.br
   };
-  /* Projetos: coloque os arquivos na pasta projetos/ e preencha video (mp4) e/ou capa (jpg ou webp). */
+  /* Projetos: coloque os arquivos na pasta projetos/ e preencha video (mp4 vertical, 9:16) e capa (jpg ou webp). */
   const PROJETOS = [
     { cliente: 'Daniel Carraretto', frente: 'Posicionamento no mercado financeiro', video: '', capa: '' },
     { cliente: 'S27', frente: 'Comunicação imobiliária', video: '', capa: '' },
@@ -260,14 +265,16 @@ footer small{display:block;max-width:1240px;margin:44px auto 0;padding-top:24px;
     { cliente: 'Dr. Gustavo de Sá', frente: 'Autoridade médica e conteúdo educativo', video: '', capa: '' },
     { cliente: 'Lifter', frente: 'Comunicação institucional', video: '', capa: '' }
   ];
-  /* Clientes: coloque as logos na pasta clientes/ (png ou svg com fundo transparente) e preencha logo. */
+  /* Clientes: coloque os arquivos na pasta clientes/.
+     Pessoas: preencha foto (jpg, recorte quadrado com o rosto no centro).
+     Empresas: preencha logo (png ou svg com fundo transparente). */
   const CLIENTES = [
-    { nome: 'Daniel Carraretto', logo: '' },
-    { nome: 'S27', logo: '' },
-    { nome: 'Impertec', logo: '' },
-    { nome: 'Odontoriso', logo: '' },
-    { nome: 'Dr. Gustavo de Sá', logo: '' },
-    { nome: 'Lifter', logo: '' }
+    { nome: 'Daniel Carraretto', foto: '', logo: '' },
+    { nome: 'S27', foto: '', logo: '' },
+    { nome: 'Impertec', foto: '', logo: '' },
+    { nome: 'Odontoriso', foto: '', logo: '' },
+    { nome: 'Dr. Gustavo de Sá', foto: '', logo: '' },
+    { nome: 'Lifter', foto: '', logo: '' }
   ];
   /* ========================= */
 
@@ -296,15 +303,58 @@ footer small{display:block;max-width:1240px;margin:44px auto 0;padding-top:24px;
 
   const tons = ['rgba(10,72,196,.55)','rgba(249,184,0,.30)','rgba(120,120,120,.35)','rgba(10,72,196,.45)','rgba(249,184,0,.24)','rgba(10,72,196,.35)'];
   const anel = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="180" fill="none" stroke="#fff" stroke-width="2"/><circle cx="200" cy="200" r="120" fill="none" stroke="#fff" stroke-width="1"/><path d="M200 20 L222 200 L200 380 L178 200 Z" fill="#fff"/></svg>';
-  $('projs').innerHTML = PROJETOS.map((p, i) => {
+  const tri = '<span class="play" aria-hidden="true"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5 12.5 7 3 12.5Z"/></svg></span>';
+  const reel = (p, i) => {
     let m;
     if (p.video) m = `<video src="${esc(p.video)}" ${p.capa ? `poster="${esc(p.capa)}"` : ''} muted loop playsinline preload="metadata"></video>`;
-    else if (p.capa) m = `<img src="${esc(p.capa)}" alt="${esc(p.cliente)}" loading="lazy">`;
-    else m = `<div class="ph" style="--t1:${tons[i % tons.length]};--px:${20 + (i * 37) % 60}%;--py:${15 + (i * 23) % 50}%;--rx:${-40 + (i * 29) % 50}%;--ry:${-30 + (i * 41) % 60}%">${anel}<strong>${esc(p.cliente)}</strong></div>`;
-    return `<article class="proj rv" tabindex="0"><div class="media">${m}</div><div class="cap"><div><b>${esc(p.cliente)}</b><span>${esc(p.frente)}</span></div><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></div></article>`;
-  }).join('');
+    else if (p.capa) m = `<img src="${esc(p.capa)}" alt="" loading="lazy">`;
+    else m = `<div class="ph" style="--t1:${tons[i % tons.length]};--px:${20 + (i * 37) % 60}%;--py:${10 + (i * 23) % 40}%;--rx:${-70 + (i * 29) % 40}%;--ry:${(i * 41) % 40}%">${anel}<strong>${esc(p.cliente)}</strong></div>`;
+    return `<article class="reel"><div class="media">${m}${tri}</div><div class="cap"><b>${esc(p.cliente)}</b><span>${esc(p.frente)}</span></div></article>`;
+  };
+  const reels = $('reels');
+  const um = PROJETOS.map(reel).join('');
+  reels.innerHTML = um + um.replace(/<article class="reel"/g, '<article class="reel" aria-hidden="true"');
 
-  $('logos').innerHTML = CLIENTES.map(c => `<div>${c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.nome)}" loading="lazy">` : `<span>${esc(c.nome)}</span>`}</div>`).join('');
+  /* a esteira anda sozinha, para ao passar o mouse e aceita arrastar e deslizar */
+  let pausa = false, arrasto = null, pos = 0;
+  const metade = () => reels.scrollWidth / 2;
+  const volta = () => { const h = metade(); if (pos >= h) pos -= h; if (pos < 0) pos += h; reels.scrollLeft = pos; };
+  reels.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pausa = true; });
+  reels.addEventListener('pointerleave', () => { pausa = false; arrasto = null; reels.classList.remove('drag'); });
+  reels.addEventListener('focusin', () => { pausa = true; });
+  reels.addEventListener('focusout', () => { pausa = false; });
+  reels.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { arrasto = { x: e.clientX, p: pos }; reels.classList.add('drag'); } });
+  addEventListener('pointerup', () => { arrasto = null; reels.classList.remove('drag'); });
+  reels.addEventListener('pointermove', e => { if (arrasto) { pos = arrasto.p - (e.clientX - arrasto.x); volta(); } });
+  reels.addEventListener('touchstart', () => { pausa = true; }, { passive: true });
+  reels.addEventListener('touchend', () => { setTimeout(() => { pos = reels.scrollLeft; pausa = false; }, 2500); }, { passive: true });
+  reels.addEventListener('scroll', () => { if (pausa && !arrasto) pos = reels.scrollLeft; }, { passive: true });
+  const passo = dir => {
+    const w = reels.querySelector('.reel').getBoundingClientRect().width + 20;
+    const ini = pos, fim = pos + dir * w, t0 = performance.now();
+    const anda = t => { const k = Math.min(1, (t - t0) / 600), e = 1 - (1 - k) ** 3; pos = ini + (fim - ini) * e; volta(); if (k < 1) requestAnimationFrame(anda); };
+    requestAnimationFrame(anda);
+  };
+  $('prev').addEventListener('click', () => passo(-1));
+  $('next').addEventListener('click', () => passo(1));
+  reels.addEventListener('keydown', e => { if (e.key === 'ArrowRight') passo(1); if (e.key === 'ArrowLeft') passo(-1); });
+  let antes = 0;
+  const roda = t => {
+    const dt = Math.min(64, t - (antes || t)); antes = t;
+    if (!pausa && !arrasto) { pos += dt * .045; volta(); }
+    requestAnimationFrame(roda);
+  };
+  if (!still) requestAnimationFrame(roda);
+
+  const iniciais = n => {
+    const ws = n.replace(/^(Dr|Dra)\.\s*/, '').split(/\s+/).filter(w => !/^(de|da|do|dos|das|e)$/i.test(w));
+    if (ws.length === 1) return /\d/.test(ws[0]) ? ws[0] : ws[0][0].toUpperCase();
+    return (ws[0][0] + ws[ws.length - 1][0]).toUpperCase();
+  };
+  $('people').innerHTML = CLIENTES.map(c => {
+    const img = c.foto ? `<img src="${esc(c.foto)}" alt="" loading="lazy">` : c.logo ? `<img class="logo" src="${esc(c.logo)}" alt="" loading="lazy">` : `<i>${esc(iniciais(c.nome))}</i>`;
+    return `<div class="person"><div class="face">${img}</div><b>${esc(c.nome)}</b></div>`;
+  }).join('');
 
   const wa = CONTATO.whatsapp ? `https://wa.me/${CONTATO.whatsapp.replace(/\D/g, '')}` : '';
   if (wa) $('wa').href = wa; else $('wa').removeAttribute('target');
@@ -355,7 +405,7 @@ footer small{display:block;max-width:1240px;margin:44px auto 0;padding-top:24px;
   ['sobre','atuacao','projetos','contato'].forEach(id => secIO.observe($(id)));
 
   /* luz que acompanha o cursor nos cartões e vídeos que tocam ao passar o mouse */
-  document.querySelectorAll('.front,.proj').forEach(el => {
+  document.querySelectorAll('.front,.reel').forEach(el => {
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
       el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
